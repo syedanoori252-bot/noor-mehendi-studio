@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Sky Blue & Brown Palette (60-30-10 calibrated for WCAG AA contrast) */
+  --color-sky-canvas: #F4F9FC;
+  --color-sky-mist: #E6F2FA;
+  --color-sky-wash: #D3E8F6;
+  --color-sky-border: #C4DDF0;
+  --color-sky-accent: #0284C7;
+  --color-sky-deep: #0369A1;
+
+  --color-henna-espresso: #3B2113;
+  --color-henna-brown: #5C331C;
+  --color-henna-roast: #784426;
+  --color-henna-muted: #6E5242;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-sky-canvas);
+    color: var(--color-henna-espresso);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
